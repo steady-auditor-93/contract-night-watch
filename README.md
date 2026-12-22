@@ -98,3 +98,6 @@ docs/               architecture, demo script, SonarQube setup, feedback draft
 ## License
 
 MIT. No secrets are committed; `.env` is git-ignored and the default model route needs no key.
+
+
+SonarQube Cloud: https://sonarcloud.io/summary/overall?id=steady-auditor-93_contract-night-watch&branch=main
