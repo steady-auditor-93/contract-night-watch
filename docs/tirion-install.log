@@ -1,0 +1,35 @@
+
+Tirion installer
+
+Tirion: Platform: Linux x86-64
+Tirion: Install directory: /home/hatch/.local/bin
+Tirion: Previous version: not installed
+Tirion: Checking for the latest Tirion version
+Tirion: Latest version: 0.5.0.983
+Tirion: Downloading tirion-x86_64-unknown-linux-musl.tar.gz (274.5 MiB)
+Tirion: Downloaded 108.0 KiB of 274.5 MiB (0%)
+Tirion: Downloaded 32.5 MiB of 274.5 MiB (11%)
+Tirion: Downloaded 56.6 MiB of 274.5 MiB (20%)
+Tirion: Downloaded 81.4 MiB of 274.5 MiB (29%)
+Tirion: Downloaded 83.6 MiB of 274.5 MiB (30%)
+Tirion: Downloaded 108.0 MiB of 274.5 MiB (39%)
+Tirion: Downloaded 110.5 MiB of 274.5 MiB (40%)
+Tirion: Downloaded 134.9 MiB of 274.5 MiB (49%)
+Tirion: Downloaded 137.5 MiB of 274.5 MiB (50%)
+Tirion: Downloaded 157.5 MiB of 274.5 MiB (57%)
+Tirion: Downloaded 165.1 MiB of 274.5 MiB (60%)
+Tirion: Downloaded 174.8 MiB of 274.5 MiB (63%)
+Tirion: Downloaded 187.6 MiB of 274.5 MiB (68%)
+Tirion: Downloaded 192.6 MiB of 274.5 MiB (70%)
+Tirion: Downloaded 205.6 MiB of 274.5 MiB (74%)
+Tirion: Downloaded 218.6 MiB of 274.5 MiB (79%)
+Tirion: Downloaded 220.0 MiB of 274.5 MiB (80%)
+Tirion: Downloaded 247.4 MiB of 274.5 MiB (90%)
+Tirion: Downloaded 273.5 MiB of 274.5 MiB (99%)
+Tirion: Downloaded 274.5 MiB of 274.5 MiB (100%)
+Tirion: Verified the release signature of tirion-x86_64-unknown-linux-musl.tar.gz
+Tirion: Tirion Desktop isn't installed - this session has no graphical display - to install it, run this command again from a desktop session
+Tirion: Tirion 0.5.0.983 is ready to install - nothing changed yet
+Installing Tirion 0.5.0.983 · checking the download · nothing changed yet
+* Installed Tirion 0.5.0.983
+  open a new terminal, then run `tirion`

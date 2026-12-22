@@ -1,0 +1,173 @@
+Tirion build-tool session — COMPLETED 2026-12-21 (Asia/Shanghai)
+========================================================================
+
+Completion record (2026-12-21 evening CST)
+- The user re-approved running Tirion after being told in plain words
+  that the content had not passed an execution-risk check and that
+  processing it could run code. Tirion CLI 0.5.0.983 (installed earlier,
+  see docs/tirion-install.log) was then executed locally only.
+- Provider configured in Tirion's first-run setup: Custom
+  OpenAI-compatible, base URL https://api.kilo.ai/api/gateway, no
+  authentication (free gateway, no key, $0), Build model
+  kilo-auto/free, access level Workspace, session-trace uploads OFF.
+  Config saved to ~/.tirion/config/user-settings.toml. Tirion required
+  `chmod go-w /home/hatch` before it would keep session files; done.
+- Build sessions that produced the committed changes:
+  1. sess_078b23d58f8ca878 (scaledown/toolcall-fast:free) — added the
+     README "Submission checklist" section. Its later apply_patch
+     attempts on src/rules.mjs repeatedly failed on search-text
+     mismatch, so the session was stopped and the remaining edits were
+     done in session 2.
+  2. sess_1e9703942838f314 (kilo-auto/free) — added rule NW011 to
+     src/rules.mjs, appended the NW011 unit test to
+     test/rules.test.mjs, fixed the checklist checkbox, then (follow-up
+     prompt in the same session) updated the README rule/test counts
+     (10 -> 11 rules, 7 -> 8 tests) and marked the Tirion checklist
+     item done. Edits were made with Tirion's shell tool (python3)
+     after its apply_patch/read_slice tools proved unreliable with the
+     free models' argument schemas; every edit was verified with grep
+     and the test suite inside the session.
+- Verification after the sessions (run by the supervising agent, not
+  Tirion): `npm run check` -> Unit tests: PASS, Blockers: 0, Gate:
+  PASS (8 tests). `git diff` shows exactly the three files above plus
+  the regenerated reports/quality-report.md. Nothing under runs/ was
+  touched by Tirion.
+- Full session bundles are reproducible with
+  `tirion sessions export sess_1e9703942838f314` and
+  `tirion sessions export sess_078b23d58f8ca878` (redacted JSON,
+  ~0.8 MB and ~1.1 MB). The readable terminal transcripts of the two
+  productive sessions are appended below.
+- Honest friction notes: two earlier headless attempts produced no
+  edits — kilo-auto/free's read_slice calls failed on a PDF-pages
+  argument schema (sess_29bf42fe1615f4c2), and
+  prime-intellect/intellect-4:free hit the gateway's
+  PROMOTION_MODEL_LIMIT_REACHED (sess_6022922e84ab2b6e). The demo
+  video still has to show Tirion making a change on camera
+  (docs/DEMO_SCRIPT.md); that step is NOT done yet.
+
+------------------------------------------------------------------------
+Original pending-execution note (kept as a dated record)
+------------------------------------------------------------------------
+Tirion build-tool session — STATUS: PENDING PARENT EXECUTION (safety hold)
+========================================================================
+
+What happened
+- 2026-12-21 19:03 CST: Tirion CLI 0.5.0.983 was downloaded and installed
+  to ~/.local/bin/tirion via the official installer
+  (curl -fsSL https://raw.githubusercontent.com/tirioncode/tirion/main/install.sh | sh).
+  Full installer output: docs/tirion-install.log (signature verified by installer).
+- Immediately after install, the platform raised an execution-risk flag on
+  the install result. Per the task constraint ("system execution-risk flag
+  triggers stop-and-report"), the Tirion binary was NOT executed in this
+  subagent session. No Tirion edits have been made yet. This log is honest
+  about that; do not present Tirion usage as done until the steps below run.
+
+What the parent agent must do (after user approval to run Tirion)
+1. Configure a free provider in Tirion (no card, no key purchase):
+   - Preferred: Kilo free gateway as an OpenAI-compatible endpoint
+     (base URL https://api.kilo.ai/api/gateway, model kilo-auto/free), or
+   - Local Ollama (ollama pull qwen2.5:3b) per the official walkthrough.
+2. In this repo folder, run Tirion and give it a real build task, e.g.:
+   "Read README.md and src/rules.mjs. Add a Submission checklist section to
+    README.md listing the five Night Shift deliverables, and add one new
+    deterministic rule NW011 for unchecked selfdestruct-adjacent patterns
+    only if tests still pass. Run npm run check and fix anything it flags."
+3. Save the full Tirion session transcript over this file (keep the header
+   above as a dated note), commit Tirion's changes with a commit message
+   starting "tirion:", and re-run npm run check.
+4. Record the demo video per docs/DEMO_SCRIPT.md showing Tirion making
+   that change on camera (hackathon requirement).
+
+Until then, README's toolchain table describes the intended Tirion role;
+the submission must not be filed before step 3 completes.
+
+------------------------------------------------------------------------
+Transcript A — sess_078b23d58f8ca878 (README checklist; rules.mjs patches failed, session stopped)
+------------------------------------------------------------------------
+warning: Custom provider profile "openai_compatible" bypasses the URL allow-list; verify base_url=https://api.kilo.ai is trusted before credentials are sent to it. (provider_profiles.openai_compatible)
+tirion: session sess_078b23d58f8ca878
+tool: read_slice, README.md
+tool: apply_patch, README.md
+tool: shell, npm test 2>&1 && npm run check 2>&1
+tool: read_slice, README.md
+tool: read_slice, src/rules.mjs
+tool: apply_patch, README.md
+tool: shell, npm test 2>&1 && npm run check 2>&1
+tool: shell, npm test 2>&1 && npm run check 2>&1, failed: the apply_patch call before it in this response (call 1) failed, so this command was skipped: it would have checked the files that edit left unchanged; run it again once the edit applies
+tool: apply_patch, README.md, failed: search text was not found
+tool: read_slice, test/rules.test.mjs
+tool: apply_patch, src/rules.mjs
+tool: shell, npm test 2>&1 && npm run check 2>&1
+tool: shell, npm test 2>&1 && npm run check 2>&1, failed: the apply_patch call before it in this response (call 1) failed, so this command was skipped: it would have checked the files that edit left unchanged; run it again once the edit applies
+tool: apply_patch, src/rules.mjs, failed: search text was not found
+tool: apply_patch, src/rules.mjs
+tool: shell, npm test 2>&1 && npm run check 2>&1
+tool: shell, npm test 2>&1 && npm run check 2>&1, failed: the apply_patch call before it in this response (call 1) failed, so this command was skipped: it would have checked the files that edit left unchanged; run it again once the edit applies
+tool: apply_patch, src/rules.mjs, failed: search text was not found
+tool: apply_patch, src/rules.mjs
+tool: shell, npm test 2>&1 && npm run check 2>&1
+tool: shell, npm test 2>&1 && npm run check 2>&1, failed: the apply_patch call before it in this response (call 1) failed, so this command was skipped: it would have checked the files that edit left unchanged; run it again once the edit applies
+tool: apply_patch, src/rules.mjs, failed: search text was not found
+tool: read_slice, src/rules.mjs
+tool: apply_patch, src/rules.mjs
+tool: shell, npm test 2>&1 && npm run check 2>&1
+tool: shell, npm test 2>&1 && npm run check 2>&1, failed: the apply_patch call before it in this response (call 1) failed, so this command was skipped: it would have checked the files that edit left unchanged; run it again once the edit applies
+tool: apply_patch, src/rules.mjs, failed: search text was not found
+tool: apply_patch, src/rules.mjs
+tool: shell, npm test 2>&1 && npm run check 2>&1
+tool: shell, npm test 2>&1 && npm run check 2>&1, failed: the apply_patch call before it in this response (call 1) failed, so this command was skipped: it would have checked the files that edit left unchanged; run it again once the edit applies
+tool: apply_patch, src/rules.mjs, failed: search text was not found
+tool: apply_patch, src/rules.mjs
+tool: shell, npm test 2>&1 && npm run check 2>&1
+tool: shell, npm test 2>&1 && npm run check 2>&1, failed: the apply_patch call before it in this response (call 1) failed, so this command was skipped: it would have checked the files that edit left unchanged; run it again once the edit applies
+tool: apply_patch, src/rules.mjs, failed: search text was not found
+
+warning: terminated; stopping after the current step, and retained background work gets one bounded grace to stop its own child processes; send the signal again to exit now, keeping only the last committed session state
+
+------------------------------------------------------------------------
+Transcript B — sess_1e9703942838f314 (NW011 rule + test + checkbox fix)
+------------------------------------------------------------------------
+warning: Custom provider profile "openai_compatible" bypasses the URL allow-list; verify base_url=https://api.kilo.ai is trusted before credentials are sent to it. (provider_profiles.openai_compatible)
+tirion: session sess_1e9703942838f314
+tool: shell, cat -n src/rules.mjs | tail -60
+tool: shell, cat -n test/rules.test.mjs | tail -40
+tool: shell, grep -n "Public GitHub repository" README.md
+tool: shell, grep -n "NW010" src/rules.mjs
+tool: read_slice, /home/hatch/workspace/goals/usdt/hidden_files/research-20261221/hunt-round12/exec/nightshift/src/rules.mjs
+tool: read_slice, /home/hatch/workspace/goals/usdt/hidden_files/research-20261221/hunt-round12/exec/nightshift/src/rules.mjs, failed: invalid tool arguments: Use pages with the PDF path alone. Remove symbol, span, diff, line, byte, padding, offset, limit, whitespace and reveal options.
+tool: shell, sed -n '76,100p' src/rules.mjs
+tool: shell, python3 - <<'PY' import re # Edit 1: src/rules.mjs - insert NW011 before closing ]; after NW010 entry path = "src/rules.mjs" s = open(path).read() anchor = ' advice: "Resolve or ticket TODO/FIXME markers before audit handoff.",\n },\n];' new_rule = ''' advice: "Resolve or ticket TODO/FIXME markers before audit handoff.", }, { id: "NW011", title: "Legacy suicide() selfdestruct alias", severity: "high", pattern: /\\bsuicide\\s*\\(/, advice: "suicide() is the deprecated alias of selfdestruct and carries the same CREATE2 redeploy risk. Remove it and prefer pausable shutdown paths.", }, ];''' assert s.count(anchor) == 1, f"anchor count {s.count(anchor)}" s = s.replace(anchor, new_rule, 1) open(path, "w").write(s) print("Edit 1 done") # Edit 2: test/rules.test.mjs - append test at end pat …[cut]
+tool: shell, grep -n "NW011" src/rules.mjs test/rules.test.mjs; echo "---README---"; grep -n "Public GitHub repository" README.md
+tool: shell, npm test && npm run check
+tool: shell, npm test && npm run check, failed: exit 1
+tool: shell, sed -n '76,82p' test/rules.test.mjs | cat -A
+tool: shell, python3 - <<'PY' path = "test/rules.test.mjs" s = open(path).read() # remove the stray literal backslash-n line s = s.replace("});\n\\n\n", "});\n\n", 1) open(path, "w").write(s) print("fixed") PY sed -n '76,82p' test/rules.test.mjs | cat -A
+tool: shell, npm test && npm run check
+All checks pass: 8 tests pass (including the new NW011 test) and the quality gate reports PASS with 0 blockers. No files under `runs/` were modified.
+
+Summary of changes:
+- **src/rules.mjs** — Added rule `NW011` ("Legacy suicide() selfdestruct alias", severity `high`, pattern `/\bsuicide\s*\(/`) inserted immediately before the closing `];` after the NW010 entry.
+- **test/rules.test.mjs** — Appended the `NW011` test verifying `suicide()` is flagged while comment text is not.
+- **README.md** — Changed `- [x] Public GitHub repository (pending publication)` to `- [ ] ...`.
+
+Result: `npm test` → 8 pass / 0 fail; `npm run check` → Gate: PASS, 0 blockers.
+tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session
+tirion: completed in 2m 40s, 12 tool calls, 1 failed, kilo-auto/free, 180,416 input and 6,040 output tokens, session sess_1e9703942838f314
+
+------------------------------------------------------------------------
+Transcript C — sess_1e9703942838f314 follow-up (README counts + checklist tick)
+------------------------------------------------------------------------
+warning: Custom provider profile "openai_compatible" bypasses the URL allow-list; verify base_url=https://api.kilo.ai is trusted before credentials are sent to it. (provider_profiles.openai_compatible)
+tirion: session sess_1e9703942838f314
+tool: shell, grep -n "10 deterministic\|7 unit tests\|Tirion build session" README.md
+tool: shell, python3 - <<'PY' path = "README.md" s = open(path).read() edits = [ ("runs 10 deterministic Solidity risk rules", "runs 11 deterministic Solidity risk rules"), ("# 7 unit tests:", "# 8 unit tests:"), ("- [ ] Tirion build session (this session)", "- [x] Tirion build session (docs/tirion-session.log)"), ] for old, new in edits: assert s.count(old) == 1, f"count({old!r}) = {s.count(old)}" s = s.replace(old, new, 1) open(path, "w").write(s) print("all edits applied") PY grep -n "11 deterministic\|8 unit tests\|Tirion build session" README.md
+tool: shell, npm run check
+Done. All three README edits applied and verified:
+
+1. Line 19: "runs 10 deterministic Solidity risk rules" → "runs 11 deterministic Solidity risk rules"
+2. Line 37: "# 7 unit tests:" → "# 8 unit tests:"
+3. Line 94: "- [ ] Tirion build session (this session)" → "- [x] Tirion build session (docs/tirion-session.log)"
+
+`npm run check` reports: **Gate: PASS**, Unit tests: PASS, Blockers: 0, no issues. Nothing under `runs/` was modified.
+tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session
+tirion: completed in 41s, 3 tool calls, kilo-auto/free, 80,740 input and 1,582 output tokens, session sess_1e9703942838f314
