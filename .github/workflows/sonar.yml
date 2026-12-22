@@ -1,0 +1,17 @@
+name: SonarQube Cloud
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  sonar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      # Requires SONAR_TOKEN secret from SonarQube Cloud.
+      # If automatic analysis is enabled on the project, this job is optional.
+      - uses: SonarSource/sonarqube-scan-action@v5
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
