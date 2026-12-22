@@ -1,0 +1,21 @@
+node_modules/
+.env
+.scratch/
+.test-scratch-*/
+runs/*.tmp-*
+runs/checkpoint-*.json
+runs/heartbeat.json
+runs/state.json
+# Run evidence that IS submitted: night-log.jsonl, findings.jsonl,
+# cycle reports and morning-report.md stay tracked on purpose.
+
+runs-archive-attempt1/
+runs/console.log
+runs/night.pid
+
+# Internal handoff/prep docs and interrupted night attempts (not submitted evidence)
+HANDOFF.md
+SUMMARY-FRAGMENT.md
+SUBMIT-PREP.md
+runs-archive-attempt2/
+runs/*console.log

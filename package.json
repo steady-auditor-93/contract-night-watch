@@ -1,0 +1,27 @@
+{
+  "name": "contract-night-watch",
+  "version": "1.0.0",
+  "description": "Overnight smart-contract risk patrol: two Omega agents scan, triage and report while you sleep. Built with Tirion for WeMakeDevs Night Shift.",
+  "main": "src/night.mjs",
+  "scripts": {
+    "start": "node src/night.mjs start",
+    "once": "node src/night.mjs once",
+    "resume": "node src/night.mjs resume",
+    "status": "node src/night.mjs status",
+    "report": "node src/night.mjs report",
+    "test": "node --test test/rules.test.mjs",
+    "check": "node scripts/check.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@future-agi/omega-core": "1.9.0",
+    "@future-agi/omega-memory": "1.9.0",
+    "@future-agi/omega-sdk": "1.9.0"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  }
+}
